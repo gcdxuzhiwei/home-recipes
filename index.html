@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="可以按菜名和食材搜索的家常菜谱，收录椒盐大虾的原配方、图解和 PDF。">
+<meta name="description" content="可以按菜名和食材搜索的家常菜谱，收录家常菜的配方、步骤图解和 PDF。">
 <title>家常菜谱</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,12 +15,16 @@
 <div class="search"><label for="query">搜索菜谱</label><input id="query" type="search" placeholder="例如：大虾、椒盐、青椒" autocomplete="off"></div>
 <h2>全部菜谱</h2>
 <div class="catalog">
+<a class="card" href="recipes/plum-ribs.html" data-keywords="话梅排骨 猪排骨 猪肋排 肋排 话梅 梅子 冰糖 糖色 八角 葱姜 蚝油 生抽 炖煮 红烧 酸甜">
+<img src="assets/plum-ribs-hero.webp" width="900" height="510" alt="红亮挂汁的话梅排骨">
+<div class="info"><h3>话梅排骨</h3><p>炒糖色后分段炖煮，最后收汁挂肉。</p><p class="tags">排骨 · 话梅 · 红烧</p></div>
+</a>
 <a class="card" href="recipes/salt-pepper-shrimp.html" data-keywords="椒盐大虾 鲜虾 虾仁 海鲜 青椒 红椒 洋葱 土豆淀粉 玉米淀粉 油炸 年夜饭">
 <img src="assets/shrimp.webp" width="900" height="510" alt="金黄的椒盐大虾">
 <div class="info"><h3>椒盐大虾</h3><p>开背腌虾，裹脆糊双炸，关火拌椒盐。</p><p class="tags">鲜虾 · 油炸 · 年夜饭</p></div>
 </a>
 </div>
-<p id="empty" class="muted" role="status" hidden>没找到符合条件的菜谱。试试「大虾」或「青椒」。</p>
+<p id="empty" class="muted" role="status" hidden>没找到符合条件的菜谱。试试「排骨」或「青椒」。</p>
 </main>
 <script>
 const query = document.querySelector('#query')
