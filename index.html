@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="可以按菜名和食材搜索的家常菜谱，收录椒盐大虾的原配方、图解和 PDF。">
+<title>家常菜谱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="./">家常菜谱</a></div></header>
+<main class="wrap">
+<h1>今天做什么？</h1>
+<p class="lead">按菜名或手边的食材找做法。</p>
+<div class="search"><label for="query">搜索菜谱</label><input id="query" type="search" placeholder="例如：大虾、椒盐、青椒" autocomplete="off"></div>
+<h2>全部菜谱</h2>
+<div class="catalog">
+<a class="card" href="recipes/salt-pepper-shrimp.html" data-keywords="椒盐大虾 鲜虾 虾仁 海鲜 青椒 红椒 洋葱 土豆淀粉 玉米淀粉 油炸 年夜饭">
+<img src="assets/shrimp.webp" width="900" height="510" alt="金黄的椒盐大虾">
+<div class="info"><h3>椒盐大虾</h3><p>开背腌虾，裹脆糊双炸，关火拌椒盐。</p><p class="tags">鲜虾 · 油炸 · 年夜饭</p></div>
+</a>
+</div>
+<p id="empty" class="muted" role="status" hidden>没找到符合条件的菜谱。试试「大虾」或「青椒」。</p>
+</main>
+<script>
+const query = document.querySelector('#query')
+const recipes = [...document.querySelectorAll('.card[data-keywords]')]
+const empty = document.querySelector('#empty')
+function updateCatalog() {
+  const terms = query.value.normalize('NFKC').toLowerCase().split(/[\s,，、]+/).filter(Boolean)
+  for (const recipe of recipes) {
+    const keywords = recipe.dataset.keywords.normalize('NFKC').toLowerCase()
+    recipe.hidden = !terms.every(term => keywords.includes(term))
+  }
+  empty.hidden = recipes.some(recipe => !recipe.hidden)
+}
+query.addEventListener('input', updateCatalog)
+updateCatalog()
+</script>
+</body>
+</html>
